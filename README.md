@@ -1,6 +1,17 @@
 # DynamiteDB
 
-A Relational mini-DBMS for IF3140 Database Systems.
+A small relational database in Java 21 with its own SQL engine, query optimizer, storage, transactions, and crash recovery.
+
+<p align="center"><img src="docs/preview.gif" alt="The DynamiteDB shell runs a three-table join and a GROUP BY query, then deletes rows in a transaction and restores them with ABORT" width="860"></p>
+
+The demo runs a join over three tables and a `GROUP BY` query. It then deletes 18 rows inside a transaction, and `ABORT` brings them back.
+
+- **SQL shell:** `SELECT` with joins, grouping, ordering, and `LIMIT`; `INSERT`, `UPDATE`, `DELETE`; table DDL and indexes.
+- **Optimizer:** picks the cheapest plan it finds, with an optional genetic algorithm for join order.
+- **Transactions:** `BEGIN`, `COMMIT`, `ABORT`, with strict two-phase locking or timestamp ordering.
+- **Recovery:** a write-ahead log and periodic checkpoints.
+
+Course project for IF3140 Database Systems, ITB.
 
 ## Open a local database
 
